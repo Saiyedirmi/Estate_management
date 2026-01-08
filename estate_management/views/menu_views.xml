@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Broker Management Main Menu -->
+    <menuitem 
+        id="menu_broker_management"
+        name="Broker Management"
+        sequence="10"
+    />
+
+    <menuitem 
+    id="menu_estate_management"
+    name="Estate Management"
+    web_icon="estate_management,static/description/real-estate.png"
+    sequence="10"
+    />
+
+
+    <!-- Brokers Menu -->
+    <menuitem id="menu_broker_management_brokers"
+        name="Brokers"
+        parent="menu_broker_management"
+        action="action_manager_brokers"
+        sequence="1"/>
+
+    <!-- Properties Menu -->
+    <menuitem id="menu_broker_management_properties"
+        name="Properties"
+        parent="menu_broker_management"
+        action="action_manager_properties"
+        sequence="2"/>
+
+    <!-- Commissions Menu -->
+    <menuitem id="menu_broker_management_commissions"
+        name="Commissions"
+        parent="menu_broker_management"
+        action="action_manager_commissions"
+        sequence="3"/>
+
+    <!-- Actions -->
+    <record id="action_manager_brokers" model="ir.actions.act_window">
+        <field name="name">Brokers</field>
+        <field name="res_model">estate.broker</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_manager_properties" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">estate.property</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_manager_commissions" model="ir.actions.act_window">
+        <field name="name">Commissions</field>
+        <field name="res_model">broker.commission</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

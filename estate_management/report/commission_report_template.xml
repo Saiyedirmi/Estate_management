@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_broker_commission_template">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Broker Commission Report</h2>
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Broker Name</th>
+                            <th>Property</th>
+                            <th>Property Value (USD)</th>
+                            <th>Commission Rate (%)</th>
+                            <th>Commission Amount (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="docs" t-as="commission">
+                            <tr>
+                                <td><t t-esc="commission.broker_id.name"/></td>
+                                <td><t t-esc="commission.property_id.name"/></td>
+                                <td><t t-esc="commission.property_id.sale_price"/></td>
+                                <td><t t-esc="commission.broker_id.commission_rate"/></td>
+                                <td><t t-esc="commission.commission_amount"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>
